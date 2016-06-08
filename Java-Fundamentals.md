@@ -7,3 +7,7 @@ Java strings are encoded in memory using UTF-16. Unicode codepoints that do not 
 Platform default encoding will decide how the string will be represented by a byte array in case the default string.getBytes is invoked. Hence it is a good practice to specify the character encoding in getBytes() or new string(byte[], charset) to avoid the uncertainty introduced by the platform dependency.
 
 Look at example, [CharEncoding.java](https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/CharEncoding.java), for further detail.
+
+See also
+* [UTF-8 - Wikipedia](https://en.wikipedia.org/wiki/UTF-8)
+* [UTF-16 - Wikipedia] (https://en.wikipedia.org/wiki/UTF-16)
