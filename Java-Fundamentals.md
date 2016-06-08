@@ -11,7 +11,7 @@ Unicode based character
 
 Bitwise operator works on bits and performs bit-by-bit operation. Assume if a = 60; and b = 13; now in binary format they will be as follows:
 
-  a = 0011 1100
+    a = 0011 1100
     b = 0000 1101
 
 -----------------
