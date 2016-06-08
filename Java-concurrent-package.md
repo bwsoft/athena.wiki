@@ -15,3 +15,9 @@ A thread upon the invocation of await() will be held. It will be released until 
 CyclicBarrier can be reset() to be re-used. But it is tricky to re-sync the starting point of all threads in the party. If reset() is invoked prematurely while any thread in the party is yet left the barrier, it will result in the BrokenBarrierException.
 
 [Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/CyclicBarrier.java).
+
+### java.util.concurrent.Future and FutureTask
+
+A Future represents an asynchronous computation. Its return value can be retrieved by get() with a block call or get(long, TimeUnit) with a timeout. Its status can be checked via isCancelled() or isDone(). And its execution can be cancelled via cancel(boolean mayInterruptIfRunning).
+
+[Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/FutureTaskDemo.java).
