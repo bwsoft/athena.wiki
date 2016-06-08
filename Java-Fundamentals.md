@@ -2,19 +2,15 @@
 
 Bitwise operator works on bits and performs bit-by-bit operation. Assume if a = 60; and b = 13; now in binary format they will be as follows:
 
-a = 0011 1100
-
-b = 0000 1101
+* a = 0011 1100
+* b = 0000 1101
 
 -----------------
 
-a&b = 0000 1100
-
-a|b = 0011 1101
-
-a^b = 0011 0001
-
-~a  = 1100 0011
+* a&b = 0000 1100
+* a|b = 0011 1101
+* a^b = 0011 0001 (bitwise xor)
+* ~a  = 1100 0011 (butwise compliment)
 
 [Show example] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/BitOperator.java).
 
