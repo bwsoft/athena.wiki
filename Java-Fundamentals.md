@@ -1,13 +1,17 @@
 ### Literals and Bitwise operators
+Character and string:
+
+A character can have value between \u0000 t0 \uFFFF. However the range between \uD800 to \uDFFF is reserved for surrogate pair. Between \uD800 t0 \uDBFF is the range for high surrogate. Between \uDC00 to \uDFFF is for low surrogate.
+
+String can contain surrogate pair which is within the range between \u10000 to \u10FFFF. It has to be specified by two characters but will be displayed as 1. For example, String, "\u0041\uD801\uDC37", contains two literals, three characters, and hence the string length is 3. UTF-8 encoded array size is 5 which is one byte for character 'A' and 4 bytes for the surrogate pair. UTF-16 encoded array size is 8 which include a 2 byte UTF-16 marker and the sum of 2 bytes of every characters. 
+
 Integer literals:
 
     Decimal: Base 10, whose digits consists of the numbers 0 through 9; this is the number system you use every day
     Hexadecimal: Base 16, whose digits consist of the numbers 0 through 9 and the letters A through F
     Binary: Base 2, whose digits consists of the numbers 0 and 1 (you can create binary literals in Java SE 7 and later)
 
-Define a character using unicode. A Java character is two byte based.
-
-     char c = '\uFF00';
+To convert a number to its opposite sign, add 1 to the bitwise compliment of the value. For example, ~5+1 will result in -5.
 
 Bitwise operator works on bits and performs bit-by-bit operation. Assume if a = 60; and b = 13; now in binary format they will be as follows:
 
