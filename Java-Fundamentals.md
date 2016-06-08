@@ -1,4 +1,13 @@
-### Bitwise operators
+### Literals and Bitwise operators
+Integer literals:
+
+    Decimal: Base 10, whose digits consists of the numbers 0 through 9; this is the number system you use every day
+    Hexadecimal: Base 16, whose digits consist of the numbers 0 through 9 and the letters A through F
+    Binary: Base 2, whose digits consists of the numbers 0 and 1 (you can create binary literals in Java SE 7 and later)
+
+Unicode based character
+
+     char c = '\uFF00';
 
 Bitwise operator works on bits and performs bit-by-bit operation. Assume if a = 60; and b = 13; now in binary format they will be as follows:
 
@@ -16,6 +25,7 @@ Bitwise operator works on bits and performs bit-by-bit operation. Assume if a = 
 
 See also:
 * [Java basic operators](http://www.tutorialspoint.com/java/java_basic_operators.htm)
+* [Primitive data type and literals] (https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
 
 ### Java character and string encoding
 
