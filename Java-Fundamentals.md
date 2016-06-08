@@ -5,7 +5,7 @@ Integer literals:
     Hexadecimal: Base 16, whose digits consist of the numbers 0 through 9 and the letters A through F
     Binary: Base 2, whose digits consists of the numbers 0 and 1 (you can create binary literals in Java SE 7 and later)
 
-Unicode based character
+Define a character using unicode. A Java character is two byte based.
 
      char c = '\uFF00';
 
@@ -16,10 +16,10 @@ Bitwise operator works on bits and performs bit-by-bit operation. Assume if a = 
 
 -----------------
 
-* a&b = 0000 1100
-* a|b = 0011 1101
-* a^b = 0011 0001 (bitwise xor)
-* ~a  = 1100 0011 (butwise compliment)
+    a&b = 0000 1100
+    a|b = 0011 1101
+    a^b = 0011 0001 (bitwise xor)
+    ~a  = 1100 0011 (butwise compliment)
 
 [Show example] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/BitOperator.java).
 
