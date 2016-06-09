@@ -1,3 +1,7 @@
+See also:
+* [Java concurrency utilities](http://tutorials.jenkov.com/java-util-concurrent/index.html)
+* [Java concurrency and multithreading] (http://tutorials.jenkov.com/java-concurrency/index.html)
+
 ### java.util.concurrent.CountDownLatch
 
 A CountDownLatch is initiated with a count. One or more threads, typically the main thread, can invoke await() and will be blocked till the count reaches zero. A worker threads invokes countDown(), once its job done, to reduce the count.
