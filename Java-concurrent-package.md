@@ -27,13 +27,23 @@ This class provides thread-local variables. These variables differ from their no
 
 Override initialValue() to define its initial copy. And use get() to access and/or modify the object's member field.
 
-### java.util.concurrent.BlockingQueue
+### java.util.concurrent.BlockingQueue and BlockingDeque
 
-Its implementation includes ArrayBlockingQueue, LinkedBlockingQueue, PriorityBlockingQueue (every entry has to implement a comparable interface), SynchronousQueue (each add/put must wait for a removal).
+BlockingQueue implementation includes ArrayBlockingQueue, LinkedBlockingQueue, PriorityBlockingQueue (every entry has to implement a comparable interface), SynchronousQueue (each add/put must wait for a removal).
 
 To insert an element, use add(E) - add element or throw an exception upon failure, offer(E) - add element or returning false if fail, put(E) - add element or wait after the capacity becomes available.
 
-To remove the element, use remove(E) - return true if E exists, poll(long waittime) - retrieves/remove the head of the queue or wait till time, take() - retrieves/removes the head of the queue or wait until available, peek() - retrieves but not removes the head of the queue, returns null if queue is empty, element() - same as peek but throws exception if queue is empty.
+To remove the element, use remove() - retrieves/removes the head of the queue or throws exception if the queue is empty, poll(long waittime) - retrieves/remove the head of the queue or wait till time, take() - retrieves/removes the head of the queue or wait until available, peek() - retrieves but not removes the head of the queue, returns null if queue is empty, element() - same as peek but throws exception if queue is empty.
+
+BlockingDequeue is double ended queue that can be inserted or retrieved from both ends. All methods are appended with First or Last. Its known implementation is LinkedBlockingDeque.
+
+### Concurrent maps and queues
+
+They provide the thread safe without using lock. It includes
+
+* ConcurrentHashMap (vs Hashtable that is based upon the lock )
+* ConcurrentLinkedQueue
+* ConcurrentLinkedDequeue - size() method is not a constant time operation. Because of the asynchronous nature of these queues, determining the current number of elements requires a traversal of the elements, and so may report inaccurate results if this collection is modified during traversal.
 
 ### java.util.concurrent.CountDownLatch
 
