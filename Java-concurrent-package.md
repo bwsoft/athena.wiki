@@ -54,3 +54,23 @@ A semaphore initialized to one, and which is used such that it only has at most 
 It also supports tryAcquire() and other monitoring/control related methods such as getQueuedThreads(), hasQueuedThreads(), availablePermits() etc.
 
 [Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/Semaphore.java).
+
+### java.util.concurrent.SynchronousQueue
+
+A blocking queue in which each insert operation must wait for a corresponding remove operation by another thread, and vice versa. 
+
+[Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/SQueue.java).
+
+### java.util.concurrent.ExecutorService
+
+An Executor that provides methods to **manage termination** and methods that can **produce a Future**, via submit() call, for tracking progress of one or more asynchronous tasks. 
+
+A cancellation of the service via the returned Future<?> will result in the CancellationException upon the invocation of get() of the Future<?>.
+
+A shutdownNow() via service will interrupt the underneath threads of the service. 
+
+It is a good practice to terminate a thread by design and avoid any interruption or cancellation. 
+
+Invoke shutdown() of the service otherwise the JVM will keep running.
+ 
+[Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/ThreadDemo.java).
