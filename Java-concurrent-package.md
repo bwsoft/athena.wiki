@@ -44,3 +44,13 @@ Methods park and unpark in LockSupport provide efficient means of blocking and u
 
 See also:
 * [java.util.concurrent.locks.Condition](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Condition.html).
+
+### java.util.concurrent.Semaphore
+
+A counting semaphore. Conceptually, a semaphore maintains a set of permits. Each **acquire()** blocks if necessary until a permit is available, and then takes it. Each **release()** adds a permit, potentially releasing a blocking acquirer. However, no actual permit objects are used; the Semaphore just keeps a count of the number available and acts accordingly. 
+
+A semaphore initialized to one, and which is used such that it only has at most one permit available, can serve as a mutual exclusion lock. This is more commonly known as a binary semaphore, because it only has two states: one permit available, or zero permits available. When used in this way, the binary semaphore has the property (unlike many Lock implementations), that the "lock" can be released by a thread other than the owner (as semaphores have no notion of ownership). This can be useful in some specialized contexts, such as deadlock recovery. 
+
+It also supports tryAcquire() and other monitoring/control related methods such as getQueuedThreads(), hasQueuedThreads(), availablePermits() etc.
+
+[Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/Semaphore.java).
