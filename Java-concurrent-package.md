@@ -4,6 +4,8 @@ See also:
 
 ### Java _volatile_ keyword
 
+![Computer Memory Architecture](https://github.com/bwsoft/athena/blob/master/Documents/computer-memory-architecture.jpg)
+
 The Java volatile keyword guarantees visibility of changes to variables across threads. By declaring a variable volatile all writes to the variable will be written back to main memory immediately. Also, all reads of the variable will be read directly from main memory. 
 
 Since Java 5 the volatile keyword guarantees more than just the reading from and writing to main memory of variables. Actually, the volatile keyword guarantees this:
