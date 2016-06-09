@@ -2,6 +2,19 @@ See also:
 * [Java concurrency utilities](http://tutorials.jenkov.com/java-util-concurrent/index.html)
 * [Java concurrency and multithreading] (http://tutorials.jenkov.com/java-concurrency/index.html)
 
+### Java _volatile_ keyword
+
+The Java volatile keyword guarantees visibility of changes to variables across threads. By declaring a variable volatile all writes to the variable will be written back to main memory immediately. Also, all reads of the variable will be read directly from main memory. 
+
+Since Java 5 the volatile keyword guarantees more than just the reading from and writing to main memory of variables. Actually, the volatile keyword guarantees this:
+
+* If Thread A writes to a volatile variable and Thread B subsequently reads the same volatile variable, then all variables visible to Thread A before writing the volatile variable, will also be visible to Thread B after it has read the volatile variable.
+* The reading and writing instructions of volatile variables cannot be reordered by the JVM (the JVM may reorder instructions for performance reasons as long as the JVM detects no change in program behaviour from the reordering). Instructions before and after can be reordered, but the volatile read or write cannot be mixed with these instructions. Whatever instructions follow a read or write of a volatile variable are guaranteed to happen after the read or write.
+
+These statements require a deeper explanation.
+
+When a thread writes to a volatile variable, then not just the volatile variable itself is written to main memory. Also all other variables changed by the thread before writing to the volatile variable are also flushed to main memory. When a thread reads a volatile variable it will also read all other variables from main memory which were flushed to main memory together with the volatile variable. 
+
 ### java.util.concurrent.CountDownLatch
 
 A CountDownLatch is initiated with a count. One or more threads, typically the main thread, can invoke await() and will be blocked till the count reaches zero. A worker threads invokes countDown(), once its job done, to reduce the count.
