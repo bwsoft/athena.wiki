@@ -2,7 +2,7 @@ See also:
 * [Java concurrency utilities](http://tutorials.jenkov.com/java-util-concurrent/index.html)
 * [Java concurrency and multithreading] (http://tutorials.jenkov.com/java-concurrency/index.html)
 
-### Java _volatile_ keyword
+### Java _volatile_ keyword and atomic variable
 
 ![Computer Memory Architecture](https://github.com/bwsoft/athena/blob/master/Documents/computer-memory-architecture.jpg)
 
@@ -16,6 +16,14 @@ Since Java 5 the volatile keyword guarantees more than just the reading from and
 These statements require a deeper explanation.
 
 When a thread writes to a volatile variable, then not just the volatile variable itself is written to main memory. Also all other variables changed by the thread before writing to the volatile variable are also flushed to main memory. When a thread reads a volatile variable it will also read all other variables from main memory which were flushed to main memory together with the volatile variable. 
+
+The java.util.concurrent.atomic package defines classes that support atomic operations on single variables. All classes have get and set methods that work like reads and writes on volatile variables. That is, a set has a happens-before relationship with any subsequent get on the same variable. The atomic compareAndSet method also has these memory consistency features.
+
+### java.lang.ThreadLocal<T>
+
+This class provides thread-local variables. These variables differ from their normal counterparts in that each thread that accesses one (via its get or set method) has its own, independently initialized copy of the variable. ThreadLocal instances are typically private **static fields** in classes that wish to associate state with a thread.
+
+Override initialValue() to define its initial copy. And use get() to access and/or modify the object's member field.
 
 ### java.util.concurrent.CountDownLatch
 
