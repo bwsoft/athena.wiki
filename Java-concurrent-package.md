@@ -17,6 +17,8 @@ These statements require a deeper explanation.
 
 When a thread writes to a volatile variable, then not just the volatile variable itself is written to main memory. Also all other variables changed by the thread before writing to the volatile variable are also flushed to main memory. When a thread reads a volatile variable it will also read all other variables from main memory which were flushed to main memory together with the volatile variable. 
 
+When volatile is used for a reference, volatile only provides guarantees about the reference to the Object that is declared so. The members of that instance don't get synchronized.
+
 The java.util.concurrent.atomic package defines classes that support atomic operations on single variables. All classes have get and set methods that work like reads and writes on volatile variables. That is, a set has a happens-before relationship with any subsequent get on the same variable. The atomic compareAndSet method also has these memory consistency features.
 
 ### java.lang.ThreadLocal<T>
@@ -24,6 +26,14 @@ The java.util.concurrent.atomic package defines classes that support atomic oper
 This class provides thread-local variables. These variables differ from their normal counterparts in that each thread that accesses one (via its get or set method) has its own, independently initialized copy of the variable. ThreadLocal instances are typically private **static fields** in classes that wish to associate state with a thread.
 
 Override initialValue() to define its initial copy. And use get() to access and/or modify the object's member field.
+
+### java.util.concurrent.BlockingQueue
+
+Its implementation includes ArrayBlockingQueue, LinkedBlockingQueue, PriorityBlockingQueue (every entry has to implement a comparable interface), SynchronousQueue (each add/put must wait for a removal).
+
+To insert an element, use add(E) - add element or throw an exception upon failure, offer(E) - add element or returning false if fail, put(E) - add element or wait after the capacity becomes available.
+
+To remove the element, use remove(E) - return true if E exists, poll(long waittime) - retrieves/remove the head of the queue or wait till time, take() - retrieves/removes the head of the queue or wait until available, peek() - retrieves but not removes the head of the queue, returns null if queue is empty, element() - same as peek but throws exception if queue is empty.
 
 ### java.util.concurrent.CountDownLatch
 
