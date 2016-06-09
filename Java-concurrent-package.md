@@ -21,3 +21,22 @@ CyclicBarrier can be reset() to be re-used. But it is tricky to re-sync the star
 A Future represents an asynchronous computation. Its return value can be retrieved by get() with a block call or get(long, TimeUnit) with a timeout. Its status can be checked via isCancelled() or isDone(). And its execution can be cancelled via cancel(boolean mayInterruptIfRunning).
 
 [Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/FutureTaskDemo.java).
+
+### java.util.concurrent.locks.Lock, ReentrantLock, and LockSupport
+
+A ReentrantLock is owned by the thread last successfully locking, but not yet unlocking it. A thread invoking lock will return, successfully acquiring the lock, when the lock is not owned by another thread. The method will return immediately if the current thread already owns the lock. In the meantime, the hold count will be increased by one.
+
+tryLock() acquires the lock if it is not held by another thread and returns immediately with the value true, setting the lock hold count to one. Even when this lock has been set to use a fair ordering policy, a call to tryLock() will immediately acquire the lock if it is available, whether or not other threads are currently waiting for the lock. 
+
+The invocation of unlock() reduces the hold count by one if the current thread is the holder of this lock. If the hold count is now zero then the lock is released. If the current thread is not the holder of this lock then IllegalMonitorStateException is thrown.
+
+ReentrantLock Class provides a constructor that optionally takes a boolean parameter fair. When more than one thread are competing for the same lock, the lock favors granting access to the longest waiting thread. However this is at the cost of the performance. 
+
+In addition to implementing the Lock interface, this class defines methods isLocked and getLockQueueLength, as well as some associated protected access methods that may be useful for instrumentation and monitoring.
+
+Methods park and unpark in LockSupport provide efficient means of blocking and unblocking threads that do not encounter the problems that cause the deprecated methods Thread.suspend and Thread.resume to be unusable for such purposes.
+
+[Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/Lock.java).
+
+See also:
+* [java.util.concurrent.locks.Condition](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Condition.html).
