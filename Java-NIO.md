@@ -3,10 +3,11 @@ See also
 [Java NIO FileChannel] (http://tutorials.jenkov.com/java-nio/file-channel.html).
 
 ### IO vs NIO
-IO 			NIO
-Stream oriented 	Buffer oriented
-Blocking IO 		Non blocking IO
-  			Selectors
+IO | NIO
+-- | ---
+Stream oriented | Buffer oriented
+Blocking IO | Non blocking IO
+ | Selectors
 
 ### java.nio.Buffer 
 
