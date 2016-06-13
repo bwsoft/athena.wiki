@@ -2,6 +2,41 @@ See also
 
 [Java NIO FileChannel] (http://tutorials.jenkov.com/java-nio/file-channel.html).
 
+### java.nio.Buffer 
+
+Direct Known Subclasses: ByteBuffer, CharBuffer, DoubleBuffer, FloatBuffer, IntBuffer, LongBuffer, ShortBuffer 
+
+A buffer is a linear, finite sequence of elements of a specific **primitive** type. Aside from its content, the essential properties of a buffer are its capacity, limit, and position:
+
+* A buffer's capacity is the number of elements it contains. The capacity of a buffer is never negative and never changes.
+* A buffer's limit is the index of the first element that should not be read or written. A buffer's limit is never negative and is never greater than its capacity. In write mode the limit of a Buffer is the limit of how much data you can write into the buffer. In write mode the limit is equal to the capacity of the Buffer. When flipping the Buffer into read mode, limit means the limit of how much data you can read from the data. Therefore, when flipping a Buffer into read mode, limit is set to write position of the write mode. In other words, you can read as many bytes as were written (limit is set to the number of bytes written, which is marked by position).
+* A buffer's position is the index of the next element to be read or written. A buffer's position is never negative and is never greater than its limit.
+
+**Clearing, flipping, and rewinding**
+
+clear(): The position is set to zero, the limit is set to the capacity, and the mark is discarded. Buffer is ready for writing again. 
+flip(): The limit is set to the current position and then the position is set to zero. If the mark is defined then it is discarded. Buffer is ready to be read from the last write operations. 
+rewind() makes a buffer ready for re-reading the data that it already contains. The position is set to zero and the mark is discarded. 
+
+**Marking and resetting**
+
+A buffer's mark() is the index to which its position will be reset when the reset method is invoked. The mark is not always defined, but when it is defined it is never negative and is never greater than the position. If the mark is defined then it is discarded when the position or the limit is adjusted to a value smaller than the mark. If the mark is not defined then invoking the reset method causes an InvalidMarkException to be thrown. 
+
+limit(int newLimit) and position(int newPosition) to manually adjust the limit and position of the Buffer. limit() and position() to report the current limit and position. 
+
+public final int remaining() returns the number of elements between the current position and the limit. 
+
+ByteBuffer
+
+It is created by allocate(int capacity) or allocateDirect(int capacity). Given a direct byte buffer, the Java virtual machine will make a best effort to perform native I/O operations directly upon it. That is, it will attempt to avoid copying the buffer's content to (or from) an intermediate buffer before (or after) each invocation of one of the underlying operating system's native I/O operations. A direct buffer has somewhat higher allocation and deallocation costs than non-direct buffers. The contents of direct buffers may reside outside of the normal garbage-collected heap, and so their impact upon the memory footprint of an application might not be obvious. A direct byte buffer may also be created by mapping a region of a file directly into memory.
+
+public ByteBuffer get(byte[] dst, int offset, int length) transfers bytes from this buffer into the given destination array. If length > remaining(), then no bytes are transferred and a BufferUnderflowException is thrown. Otherwise, this method copies length bytes from this buffer into the given array, starting at the current position of this buffer and at the given offset in the array. The position of this buffer is then incremented by length.
+public ByteBuffer put(byte[] src, int offset, int length) transfers bytes into this buffer from the given source array. If length > remaining(), then no bytes are transferred and a BufferOverflowException is thrown. Otherwise, this method copies length bytes from the given array into this buffer, starting at the given offset in the array and at the current position of this buffer. The position of this buffer is then incremented by length. 
+Other get<Primitive>() or put<Primitive>().
+public abstract ByteBuffer compact(): The bytes between the buffer's current position and its limit, if any, are copied to the beginning of the buffer. The buffer's position is then set to n+1 and its limit is set to its capacity. The mark, if defined, is discarded. 
+public abstract ByteBuffer slice() creates a new byte buffer whose content is a shared subsequence of this buffer's content. The content of the new buffer will start at this buffer's current position. Changes to this buffer's content will be visible in the new buffer, and vice versa; the two buffers' position, limit, and mark values will be independent. The new buffer's position will be zero, its capacity and its limit will be the number of bytes remaining in this buffer, and its mark will be undefined. 
+public abstract ByteBuffer duplicate() creates a new byte buffer that shares this buffer's content. The content of the new buffer will be that of this buffer. Changes to this buffer's content will be visible in the new buffer, and vice versa; the two buffers' position, limit, and mark values will be independent. The new buffer's capacity, limit, position, and mark values will be identical to those of this buffer. 
+
 ### java.nio.channles.Selector, SelectionKey, and SelectableChannel
 
 Known SelectableChannels are DatagramChannel, Pipe.SinkChannel, Pipe.SourceChannel, ServerSocketChannel, SocketChannel.
