@@ -51,11 +51,11 @@ It is created by allocate(int capacity) or allocateDirect(int capacity). Given a
 
 In addition to the familiar read, write, and close operations of byte channels, FileChannel defines the following file-specific operations:
 
-Bytes may be read or written at an absolute position in a file in a way that does not affect the channel's current position.
-A region of a file may be mapped directly into memory by _public abstract MappedByteBuffer map(FileChannel.MapMode mode, long position, long size) throws IOException_, for large files this is often much more efficient than invoking the usual read or write methods.
-Updates made to a file may be forced out to the underlying storage device, ensuring that data are not lost in the event of a system crash.
-Bytes can be transferred from a file, transferFrom(), to some other channel, and vice versa using transferTo(), in a way that can be optimized by many operating systems into a very fast transfer directly to or from the filesystem cache.
-A region of a file may be locked against access by other programs by public abstract FileLock lock(long position, long size, boolean shared) throws IOException or corresponding tryLock(). Its implementation depends upon the operating system. It is only useful among different processes. In the same JVM, an OverlappingFileLockException will be thrown if a lock that overlaps the requested region is already held by this Java virtual machine, or if another thread is already blocked in this method and is attempting to lock an overlapping region.
+* Bytes may be read or written at an absolute position in a file in a way that does not affect the channel's current position.
+* A region of a file may be mapped directly into memory by _public abstract MappedByteBuffer map(FileChannel.MapMode mode, long position, long size) throws IOException_, for large files this is often much more efficient than invoking the usual read or write methods.
+* Updates made to a file may be forced out to the underlying storage device, ensuring that data are not lost in the event of a system crash.
+* Bytes can be transferred from a file, transferFrom(), to some other channel, and vice versa using transferTo(), in a way that can be optimized by many operating systems into a very fast transfer directly to or from the filesystem cache.
+* A region of a file may be locked against access by other programs by public abstract FileLock lock(long position, long size, boolean shared) throws IOException or corresponding tryLock(). Its implementation depends upon the operating system. It is only useful among different processes. In the same JVM, an OverlappingFileLockException will be thrown if a lock that overlaps the requested region is already held by this Java virtual machine, or if another thread is already blocked in this method and is attempting to lock an overlapping region.
 
 File channels are safe for use by multiple concurrent threads.  Only one operation that involves the channel's position or can change its file's size may be in progress at any given time; attempts to initiate a second such operation while the first is still in progress will block until the first operation completes.
 
@@ -66,7 +66,7 @@ File channels are safe for use by multiple concurrent threads.  Only one operati
 * Memory mapped file is owned by one application for RW. No other application can change its content.
 * Data sync/distribution is based upon network based application-to- application communication
 
-[FileLockDemo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/nio/FileLockDemo.java) demonstrates how to lock file for haring read and exclusive write. The design is to make sure every read will obtain some content and hence the write process truncates the file only after it obtains the exclusive lock.
+[FileLockDemo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/FileLockDemo.java) demonstrates how to lock file for haring read and exclusive write. The design is to make sure every read will obtain some content and hence the write process truncates the file only after it obtains the exclusive lock.
 
 ### java.nio.channles.Selector, SelectionKey, and SelectableChannel
 
