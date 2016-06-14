@@ -81,7 +81,7 @@ ReentrantLock Class provides a constructor that optionally takes a boolean param
 
 In addition to implementing the Lock interface, this class defines methods isLocked and getLockQueueLength, as well as some associated protected access methods that may be useful for instrumentation and monitoring.
 
-Methods park and unpark in LockSupport provide efficient means of blocking and unblocking threads that do not encounter the problems that cause the deprecated methods Thread.suspend and Thread.resume to be unusable for such purposes.
+Methods park() and unpark(Thread threadToBeUnparked) in LockSupport provide efficient means of blocking and unblocking threads that do not encounter the problems that cause the deprecated methods Thread.suspend and Thread.resume to be unusable for such purposes.
 
 [Show demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/Lock.java).
 
