@@ -2,8 +2,11 @@
 
 * [IO vs NIO] (#io_vs_nio)
 * [Buffer] (#buffer)
+* [NIO scatters and gathers] (#scatter_gather)
 * [FileChannel and FileLock] (#filechannel)
 * [Memory Mapped File] (#memorymappedfile)
+* [Files, FileSystem, FileSystems, WatchService] (#filesystem)
+* [Pipe] (#pipe)
 * [Selector, SelectionKey, and SelectableChannel] (#selector)
 
 See also
@@ -57,6 +60,24 @@ It is created by allocate(int capacity) or allocateDirect(int capacity). Given a
 * _public abstract ByteBuffer slice()_ creates a new byte buffer whose content is a shared subsequence of this buffer's content. The content of the new buffer will start at this buffer's current position. Changes to this buffer's content will be visible in the new buffer, and vice versa; the two buffers' position, limit, and mark values will be independent. The new buffer's position will be zero, its capacity and its limit will be the number of bytes remaining in this buffer, and its mark will be undefined. 
 * _public abstract ByteBuffer duplicate()_ creates a new byte buffer that shares this buffer's content. The content of the new buffer will be that of this buffer. Changes to this buffer's content will be visible in the new buffer, and vice versa; the two buffers' position, limit, and mark values will be independent. The new buffer's capacity, limit, position, and mark values will be identical to those of this buffer. 
 
+<a name="scatter_gather"/>
+### NIO scatters and gathers
+
+A scattering read reads data from a single channel into multiple buffers. Here is an illustration of that principle:
+
+    ByteBuffer header = ByteBuffer.allocate(128);
+    ByteBuffer body = ByteBuffer.allocate(1024);
+    ByteBuffer[] bufferArray = { header, body };
+    channel.read(bufferArray);
+
+A gathering write writes data from multiple buffers into a single channel. Here is an illustration of that principle:
+
+    ByteBuffer header = ByteBuffer.allocate(128);
+    ByteBuffer body = ByteBuffer.allocate(1024);
+    //write data into buffers
+    ByteBuffer[] bufferArray = { header, body };
+    channel.write(bufferArray);
+
 <a name="filechannel"/>
 ### java.nio.channels.FileChannel, FileLock
 
@@ -79,6 +100,21 @@ File channels are safe for use by multiple concurrent threads.  Only one operati
 * Data sync/distribution is based upon network based application-to- application communication
 
 [FileLockDemo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/FileLockDemo.java) demonstrates how to lock file for haring read and exclusive write. The design is to make sure every read will obtain some content and hence the write process truncates the file only after it obtains the exclusive lock.
+
+<a name="filesystem"/>
+### java.nio.file.Files, FileSystem, and FileSystems
+
+Files class consists exclusively of static methods that operate on files, directories, or other types of files including copy(), move(), delete(), createDirectory() ...
+
+A FileSystem is the factory for several types of objects:
+
+* The getPath method converts a system dependent path string, returning a Path object that may be used to locate and access a file.
+* The getPathMatcher method is used to create a PathMatcher that performs match operations on paths.
+* The getFileStores method returns an iterator over the underlying file-stores.
+* The getUserPrincipalLookupService method returns the UserPrincipalLookupService to lookup users or groups by name.
+* The newWatchService method creates a WatchService that may be used to watch objects for changes and events.
+
+See [Demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/WatchServiceDemo.java).
 
 <a name="pipe"/>
 ### Java NIO pipe
