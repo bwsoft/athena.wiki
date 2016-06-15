@@ -2,11 +2,15 @@
 
 * [IO vs NIO] (#io_vs_nio)
 * [Buffer] (#buffer)
+* [FileChannel and FileLock] (#filechannel)
+* [Memory Mapped File] (#memorymappedfile)
+* [Selector, SelectionKey, and SelectableChannel] (#selector)
 
 See also
 
 [Java NIO FileChannel] (http://tutorials.jenkov.com/java-nio/file-channel.html).
 
+<a name="io_vs_nio"/>
 ### IO vs NIO
 
 IO | NIO
@@ -15,7 +19,7 @@ Stream oriented | Buffer oriented
 Blocking IO | Non blocking IO
  | Selectors
 
-<a href="buffer"/>
+<a name="buffer"/>
 ### java.nio.Buffer 
 
 Direct Known Subclasses: ByteBuffer, CharBuffer, DoubleBuffer, FloatBuffer, IntBuffer, LongBuffer, ShortBuffer 
@@ -53,6 +57,7 @@ It is created by allocate(int capacity) or allocateDirect(int capacity). Given a
 * _public abstract ByteBuffer slice()_ creates a new byte buffer whose content is a shared subsequence of this buffer's content. The content of the new buffer will start at this buffer's current position. Changes to this buffer's content will be visible in the new buffer, and vice versa; the two buffers' position, limit, and mark values will be independent. The new buffer's position will be zero, its capacity and its limit will be the number of bytes remaining in this buffer, and its mark will be undefined. 
 * _public abstract ByteBuffer duplicate()_ creates a new byte buffer that shares this buffer's content. The content of the new buffer will be that of this buffer. Changes to this buffer's content will be visible in the new buffer, and vice versa; the two buffers' position, limit, and mark values will be independent. The new buffer's capacity, limit, position, and mark values will be identical to those of this buffer. 
 
+<a name="filechannel"/>
 ### java.nio.channels.FileChannel, FileLock
 
 In addition to the familiar read, write, and close operations of byte channels, FileChannel defines the following file-specific operations:
@@ -65,6 +70,7 @@ In addition to the familiar read, write, and close operations of byte channels, 
 
 File channels are safe for use by multiple concurrent threads.  Only one operation that involves the channel's position or can change its file's size may be in progress at any given time; attempts to initiate a second such operation while the first is still in progress will block until the first operation completes.
 
+<a name="memorymappedfile"/>
 **Design memory mapped file (distributed)**
 
 * Open a file for random access (RandomAccessFile file = new RandomAccessFile(dataFilename, rw))
@@ -74,6 +80,32 @@ File channels are safe for use by multiple concurrent threads.  Only one operati
 
 [FileLockDemo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/FileLockDemo.java) demonstrates how to lock file for haring read and exclusive write. The design is to make sure every read will obtain some content and hence the write process truncates the file only after it obtains the exclusive lock.
 
+<a name="pipe"/>
+### Java NIO pipe
+
+A Java NIO Pipe is a one-way data connection between two threads. A Pipe has a source channel and a sink channel. You write data to the sink channel. This data can then be read from the source channel.
+
+    Pipe pipe = Pipe.open();
+
+You write to a SinkChannel by calling its write() method from one thread, like this:
+
+    Pipe.SinkChannel sinkChannel = pipe.sink();
+    String newData = "New String to write to file..." + System.currentTimeMillis();  
+    ByteBuffer buf = ByteBuffer.allocate(48);
+    buf.clear();
+    buf.put(newData.getBytes());
+    buf.flip();
+    while(buf.hasRemaining()) {
+       sinkChannel.write(buf);
+    }
+
+To read from a Pipe you need to access the source channel from a thread. Here is how that is done:
+
+    Pipe.SourceChannel sourceChannel = pipe.source();
+    ByteBuffer buf = ByteBuffer.allocate(48);
+    int bytesRead = inChannel.read(buf);
+
+<a name="selector"/>
 ### java.nio.channles.Selector, SelectionKey, and SelectableChannel
 
 Known SelectableChannels are DatagramChannel, Pipe.SinkChannel, Pipe.SourceChannel, ServerSocketChannel, SocketChannel.
