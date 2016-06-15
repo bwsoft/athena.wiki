@@ -44,3 +44,142 @@ Platform default encoding will decide how the string will be represented by a by
 See also
 * [UTF-8 - Wikipedia](https://en.wikipedia.org/wiki/UTF-8)
 * [UTF-16 - Wikipedia] (https://en.wikipedia.org/wiki/UTF-16)
+
+### Java generic
+
+**Bounded type parameters and multiple bounds**
+
+    <T extends B1 & B2 & B3>
+
+A type variable with multiple bounds is a subtype of all the types listed in the bound. If one of the bounds is a class, it must be specified first. For example:
+
+    Class A { /* ... */ }
+    interface B { /* ... */ }
+    interface C { /* ... */ }
+
+**Generic classes and subtyping**
+
+Given two concrete types A and B (for example, Number and Integer), MyClass<A> has no relationship to MyClass<B>, regardless of whether or not A and B are related. The common parent of MyClass<A> and MyClass<B> is Object.
+
+You can subtype a generic class or interface by extending or implementing it. The relationship between the type parameters of one class or interface and the type parameters of another are determined by the extends and implements clauses.
+
+Using the Collections classes as an example, ArrayList<E> implements List<E>, and List<E> extends Collection<E>. So ArrayList<String> is a subtype of List<String>, which is a subtype of Collection<String>. So long as you do not vary the type argument, the subtyping relationship is preserved between the types.
+
+**Type Inference and Generic Methods**
+
+Generic Methods introduced you to type inference, which enables you to invoke a generic method as you would an ordinary method, without specifying a type between angle brackets. The inference algorithm tries to find the most specific type that works with all of the arguments
+
+To illustrate this last point, in the following example, inference determines that the second argument being passed to the pick method is of type Serializable:
+
+    static <T> T pick(T a1, T a2) { return a2; }
+    Serializable s = pick("d", new ArrayList<String>());
+
+**Target Types**
+
+The Java compiler takes advantage of target typing to infer the type parameters of a generic method invocation. The target type of an expression is the data type that the Java compiler expects depending on where the expression appears. Consider the method Collections.emptyList, which is declared as follows:
+
+    static <T> List<T> emptyList();
+
+Consider the following assignment statement:
+
+    List<String> listOne = Collections.emptyList();
+
+This statement is expecting an instance of List<String>; this data type is the target type. Because the method emptyList returns a value of type List<T>, the compiler infers that the type argument T must be the value String. This works in both Java SE 7 and 8. Alternatively, you could use a type witness and specify the value of T as follows:
+
+    List<String> listOne = Collections.<String>emptyList();
+
+However, this is not necessary in this context. It was necessary in other contexts, though. Consider the following method:
+
+    void processStringList(List<String> stringList) {
+        // process stringList
+    }
+
+Suppose you want to invoke the method processStringList with an empty list. In Java SE 7, the following statement does not compile:
+
+    processStringList(Collections.emptyList());
+
+The Java SE 7 compiler generates an error message similar to the following:
+
+    List<Object> cannot be converted to List<String>
+
+The compiler requires a value for the type argument T so it starts with the value Object. Consequently, the invocation of Collections.emptyList returns a value of type List<Object>, which is incompatible with the method processStringList. Thus, in Java SE 7, you must specify the value of the value of the type argument as follows:
+
+    processStringList(Collections.<String>emptyList());
+
+This is no longer necessary in Java SE 8. The notion of what is a target type has been expanded to include method arguments, such as the argument to the method processStringList. In this case, processStringList requires an argument of type List<String>. The method Collections.emptyList returns a value of List<T>, so using the target type of List<String>, the compiler infers that the type argument T has a value of String. Thus, in Java SE 8, the following statement compiles:
+
+    processStringList(Collections.emptyList());
+
+**Type Inference and Instantiation of Generic Classes**
+
+You can replace the type arguments required to invoke the constructor of a generic class with an empty set of type parameters (<>) as long as the compiler can infer the type arguments from the context. This pair of angle brackets is informally called the diamond.
+
+**Type Inference and Generic Constructors of Generic and Non-Generic Classes**
+
+Note that constructors can be generic (in other words, declare their own formal type parameters) in both generic and non-generic classes. Consider the following example:
+
+    class MyClass<X> {
+      <T> MyClass(T t) {
+        // ...
+      }
+    }
+
+Consider the following instantiation of the class MyClass:
+
+    new MyClass<Integer>("")
+
+This statement creates an instance of the parameterized type MyClass<Integer>; the statement explicitly specifies the type Integer for the formal type parameter, X, of the generic class MyClass<X>. Note that the constructor for this generic class contains a formal type parameter, T. The compiler infers the type String for the formal type parameter, T, of the constructor of this generic class (because the actual parameter of this constructor is a String object).
+
+**Upper Bounded Wildcards**
+
+An upper bounded wildcard restricts the unknown type to be a specific type or a subtype of that type. To declare an upper-bounded wildcard, use the wildcard character ('?'), followed by the extends keyword, followed by its upper bound. Note that, in this context, extends is used in a general sense to mean either "extends" (as in classes) or "implements" (as in interfaces).
+
+**Unbounded Wildcards**
+
+Consider the following method, printList:
+
+    public static void printList(List<Object> list) {
+        for (Object elem : list)
+            System.out.println(elem + " ");
+        System.out.println();
+    }
+
+The goal of printList is to print a list of any type, but it fails to achieve that goal — it prints only a list of Object instances; it cannot print List<Integer>, List<String>, List<Double>, and so on, because they are not subtypes of List<Object>. To write a generic printList method, use List<?> because for any concrete type A, List<A> is a subtype of List<?>.
+
+**Lower Bounded Wildcards**
+
+A lower bounded wildcard restricts the unknown type to be a specific type or a super type of that type.
+
+The following code adds the numbers 1 through 10 to the end of a list:
+
+    public static void addNumbers(List<? super Integer> list) {
+        for (int i = 1; i <= 10; i++) {
+            list.add(i);
+        }
+    }
+
+The method works on List<Integer>, List<Number>, and List<Object> — anything that can hold Integer values.
+
+**Wildcards and Subtyping**
+
+    List<? extends Integer> intList = new ArrayList<>();
+    List<? extends Number>  numList = intList;  // OK. List<? extends Integer> is a subtype of List<? extends Number>
+
+Because Integer is a subtype of Number, and numList is a list of Number objects, a relationship now exists between intList (a list of Integer objects) and numList. 
+
+**Guidelines for Wildcard Use**
+
+Define an "In" Variable as a variable serves up data to the code. Imagine a copy method with two arguments: copy(src, dest). The src argument provides the data to be copied, so it is the "in" parameter.
+
+Define an "Out" Variable as a variable holds data for use elsewhere. In the copy example, copy(src, dest), the dest argument accepts data, so it is the "out" parameter. 
+
+Wildcard Guidelines: 
+
+* An "in" variable is defined with an upper bounded wildcard, using the extends keyword.
+* An "out" variable is defined with a lower bounded wildcard, using the super keyword.
+* In the case where the "in" variable can be accessed using methods defined in the Object class, use an unbounded wildcard.
+* In the case where the code needs to access the variable as both an "in" and an "out" variable, do not use a wildcard.
+
+These guidelines do not apply to a method's return type. Using a wildcard as a return type should be avoided because it forces programmers using the code to deal with wildcards.
+
+See [Demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/GenericDemo.java)
