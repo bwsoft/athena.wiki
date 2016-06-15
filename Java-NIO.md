@@ -1,3 +1,8 @@
+### Content
+
+* [IO vs NIO] (#io_vs_nio)
+* [Buffer] (#buffer)
+
 See also
 
 [Java NIO FileChannel] (http://tutorials.jenkov.com/java-nio/file-channel.html).
@@ -10,6 +15,7 @@ Stream oriented | Buffer oriented
 Blocking IO | Non blocking IO
  | Selectors
 
+<a href="#buffer"/>
 ### java.nio.Buffer 
 
 Direct Known Subclasses: ByteBuffer, CharBuffer, DoubleBuffer, FloatBuffer, IntBuffer, LongBuffer, ShortBuffer 
