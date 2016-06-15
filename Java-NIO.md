@@ -15,7 +15,7 @@ Stream oriented | Buffer oriented
 Blocking IO | Non blocking IO
  | Selectors
 
-<a href="#buffer"/>
+<a href="buffer"/>
 ### java.nio.Buffer 
 
 Direct Known Subclasses: ByteBuffer, CharBuffer, DoubleBuffer, FloatBuffer, IntBuffer, LongBuffer, ShortBuffer 
