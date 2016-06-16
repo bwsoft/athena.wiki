@@ -27,14 +27,15 @@ The bean definition contains the information called configuration metadata which
 * Bean's dependencies
 
 All the above configuration metadata translates into a set of the following properties that make up each bean definition.
+
 Properties | Description
 ----------- | -----------
 class | This attribute is mandatory and specify the bean class to be used to create the bean.
 name | This attribute specifies the bean identifier uniquely. In XML-based configuration metadata, you use the id and/or name attributes to specify the bean identifier(s).
 scope | Singleton (default), prototype - creates new bean instance of the object every time a request for that specific bean is made, request - scope of the bean to HTTPRequest only, session - scope of the bean to a HTTP session, global-session - scope to a global HTTP session.
-constructor-arg | This is used to inject the dependencies and will be discussed in next chapters.
-properties | This is used to inject the dependencies and will be discussed in next chapters.
-autowiring mode	This is used to inject the dependencies and will be discussed in next chapters.
+constructor-arg | Use ref based `<constructor-arg ref="bean1"/>  <constructor-arg ref="bean2"/>`; use type based `<constructor-arg type="int" value="2001"/> <constructor-arg type="java.lang.String" value="Zara"/>`; use index based `<constructor-arg index="0" value="2001"/> <constructor-arg index="1" value="Zara"/>`
+properties | `<property name="message1" value="Hello World!"/>` or use ref base `<property name="spouse" ref="beanName"/>` or define an inner bean whose scope is within the scope of the declared bean, `<property name="target"> <bean id="innerBean" class="..."/> </property>`
+autowiring mode | This is used to inject the dependencies and will be discussed in next chapters.
 lazy-initialization mode | A lazy-initialized bean tells the IoC container to create a bean instance when it is first requested, rather than at startup.
 init-method | A callback method with void no argument signature that is to be called just after all necessary properties on the bean have been set by the container. 
 destroy-method | A callback method with void no argument signature that is to be used when the container containing the bean is destroyed.
