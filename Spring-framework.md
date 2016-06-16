@@ -1,5 +1,6 @@
 ### Content
 [Inversion of control](#ioc)
+[Event handling] (#event)
 
 See also
 * [Spring framework wiki] (https://en.wikipedia.org/wiki/Spring_Framework)
@@ -93,6 +94,18 @@ The @Auotwired can be on setter method to get rid off `<property/>` specificatio
 The @Qualifier can be used along with @Autowired to remove confusion. @Qualifier("beanName") will force the @Autowired of the setter method, property, or constructor to use the specified bean.
 
 The @PostConstruct and @PreDestroy to indicate the init and destroy-method. 
+
+<a name="event"/>
+### Event Handling 
+
+Handling an event by creating a bean that implements org.springframework.context.ApplicationListener<AnEventType>. The spring event types are ContextRefreshedEvent, ContextStartedEvent, ContextStoppedEvent, ContextClosedEvent, RequestHandledEvent.
+
+To create a customer event,
+
+1. Create the customer event by extending org.springframework.context.ApplicationEvent.
+1. Create a bean of customer event handler by implementing org.springframework.context.ApplicationListener.
+1. Create a publisher of the customer event by implementing org.springframework.context.ApplicationEventPublisherAware.
+1. Publish event to trigger the customer event by invoking the publisher's publish() method.
 
 ### Aspect-oriented programming framework
 
