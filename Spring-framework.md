@@ -35,11 +35,54 @@ name | This attribute specifies the bean identifier uniquely. In XML-based confi
 scope | Singleton (default), prototype - creates new bean instance of the object every time a request for that specific bean is made, request - scope of the bean to HTTPRequest only, session - scope of the bean to a HTTP session, global-session - scope to a global HTTP session.
 constructor-arg | Use ref based `<constructor-arg ref="bean1"/>  <constructor-arg ref="bean2"/>`; use type based `<constructor-arg type="int" value="2001"/> <constructor-arg type="java.lang.String" value="Zara"/>`; use index based `<constructor-arg index="0" value="2001"/> <constructor-arg index="1" value="Zara"/>`
 properties | `<property name="message1" value="Hello World!"/>` or use ref base `<property name="spouse" ref="beanName"/>` or define an inner bean whose scope is within the scope of the declared bean, `<property name="target"> <bean id="innerBean" class="..."/> </property>`
-autowiring mode | This is used to inject the dependencies and will be discussed in next chapters.
+autowire | no - default; byName - omit any bean reference configuration that is name base, byType, constructor, autodetect - Spring first tries to wire using autowire by constructor, if it does not work, Spring tries to autowire by byType.
 lazy-initialization mode | A lazy-initialized bean tells the IoC container to create a bean instance when it is first requested, rather than at startup.
 init-method | A callback method with void no argument signature that is to be called just after all necessary properties on the bean have been set by the container. 
 destroy-method | A callback method with void no argument signature that is to be used when the container containing the bean is destroyed.
 
+**Injecting Collection**
+
+```
+      <!-- results in a setAddressList(java.util.List) call -->
+      <property name="addressList">
+         <list>
+            <value>INDIA</value>
+            <value>Pakistan</value>
+            <value>USA</value>
+            <ref bean="beanName"/>
+         </list>
+      </property>
+
+      <!-- results in a setAddressSet(java.util.Set) call -->
+      <property name="addressSet">
+         <set>
+            <value>INDIA</value>
+            <value>Pakistan</value>
+            <value>USA</value>
+            <ref bean="beanName"/>
+        </set>
+      </property>
+
+      <!-- results in a setAddressMap(java.util.Map) call -->
+      <property name="addressMap">
+         <map>
+            <entry key="1" value="INDIA"/>
+            <entry key="2" value="Pakistan"/>
+            <entry key="3" value="USA"/>
+            <entry key="4" value-ref="beanName"/>
+         </map>
+      </property>
+      
+      <!-- results in a setAddressProp(java.util.Properties) call -->
+      <property name="addressProp">
+         <props>
+            <prop key="one">INDIA</prop>
+            <prop key="two">Pakistan</prop>
+            <prop key="three">USA</prop>
+            <prop key="four">USA</prop>
+         </props>
+      </property>
+```
 ### Aspect-oriented programming framework
 
 It modularizes cross-cutting concerns in aspects. The Spring AOP framework is proxy pattern-based, and is configured at run time. This removes the need for a compilation step or load-time weaving. On the other hand, interception only allows for public method-execution on existing objects at a join point.
