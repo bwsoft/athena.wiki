@@ -83,6 +83,17 @@ destroy-method | A callback method with void no argument signature that is to be
          </props>
       </property>
 ```
+
+**Annotation Based Configuration**
+
+The **@Required** annotation applies to _bean property setter methods_ and it indicates that the affected bean property must be populated in XML configuration file at configuration time otherwise the container throws a BeanInitializationException exception.
+
+The @Auotwired can be on setter method to get rid off `<property/>` specification, it can be on the property field of a class to get rid off setter method, or it can be on constructor to get rid off `<construct-arg/>`. By default, @Autowired implies the dependency is required. Otherwise one has to use `@Autowired(required=false)`.
+
+The @Qualifier can be used along with @Autowired to remove confusion. @Qualifier("beanName") will force the @Autowired of the setter method, property, or constructor to use the specified bean.
+
+The @PostConstruct and @PreDestroy to indicate the init and destroy-method. 
+
 ### Aspect-oriented programming framework
 
 It modularizes cross-cutting concerns in aspects. The Spring AOP framework is proxy pattern-based, and is configured at run time. This removes the need for a compilation step or load-time weaving. On the other hand, interception only allows for public method-execution on existing objects at a join point.
