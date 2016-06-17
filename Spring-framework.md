@@ -1,6 +1,7 @@
 ### Content
-[Inversion of control](#ioc)
-[Event handling] (#event)
+* [Inversion of control](#ioc)
+* [Event handling] (#event)
+* [MVC] (#mvc)
 
 See also
 * [Spring framework wiki] (https://en.wikipedia.org/wiki/Spring_Framework)
@@ -115,6 +116,7 @@ Data access framework
 
 Transaction management framework
 
-Model–view–controller framework
+<a name="mvc"/>
+### Model–view–controller framework
 
 Convention-over-configuration rapid application development
