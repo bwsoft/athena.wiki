@@ -192,4 +192,7 @@ DispatcherServlet delegates the request to the controllers to execute the functi
 
 Spring MVC supports many types of views for different presentation technologies. These include - JSPs, HTML, PDF, Excel worksheets, XML, Velocity templates, XSLT, JSON, Atom and RSS feeds, JasperReports etc. 
 
+**Basic form handling in Spring**
+
+One can use the Spring form tag, , to bind a spring modelAttribbute to a form. See [Basic Forms with Spring] (http://www.baeldung.com/spring-mvc-form-tutorial) and also [the controller sample] (https://github.com/bwsoft/athena/blob/master/springmvc/src/main/java/com/bwsoft/demo/springmvc/controller/EmployeeController.java).
 Convention-over-configuration rapid application development
