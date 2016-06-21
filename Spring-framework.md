@@ -126,7 +126,7 @@ The Spring Web model-view-controller (MVC) framework is designed around a Dispat
 Following is the sequence of events corresponding to an incoming HTTP request to DispatcherServlet:
 
 * After receiving an HTTP request, DispatcherServlet consults the HandlerMapping to call the appropriate Controller.
-* The Controller takes the request and calls the appropriate service methods based on used GET or POST method. The service method will set model data based on defined business logic and **returns view name** to the DispatcherServlet.
+* The Controller takes the request and calls the appropriate service methods based on used GET or POST method. The service method will set model data based on defined business logic and **returns view name** or "redirect:viewname", in case of a redirect, to the DispatcherServlet.
 * The DispatcherServlet will take help from ViewResolver to pickup the defined view for the request.
 * Once view is finalized, The DispatcherServlet passes the model data to the view which is finally rendered on the browser.
 
@@ -194,5 +194,6 @@ Spring MVC supports many types of views for different presentation technologies.
 
 **Basic form handling in Spring**
 
-One can use the Spring form tag, , to bind a spring modelAttribbute to a form. See [Basic Forms with Spring] (http://www.baeldung.com/spring-mvc-form-tutorial) and also [the controller sample] (https://github.com/bwsoft/athena/blob/master/springmvc/src/main/java/com/bwsoft/demo/springmvc/controller/EmployeeController.java).
+One can use the [Spring form tag] (https://github.com/bwsoft/athena/blob/master/springmvc/src/main/webapp/WEB-INF/views/employeeHome.jsp), to bind a spring modelAttribbute to a form. See [Basic Forms with Spring](http://www.baeldung.com/spring-mvc-form-tutorial) and also [the controller sample] (https://github.com/bwsoft/athena/blob/master/springmvc/src/main/java/com/bwsoft/demo/springmvc/controller/EmployeeController.java).
+
 Convention-over-configuration rapid application development
