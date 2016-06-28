@@ -30,6 +30,8 @@ Define global JNDI resource in conf/server.xml
           driverClassName="com.mysql.jdbc.Driver"
           url="jdbc:mysql://localhost:3306/poc"/>
 ```
+Verify the global resource by http://localhost:8080/manager/text/resources[?type=javax.sql.DataSource] where type is optional.
+
 Define the resource link in META-INF/context.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
