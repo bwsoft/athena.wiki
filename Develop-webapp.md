@@ -1,3 +1,5 @@
+See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/storelocator). It uses XML based spring MVC and google map API to locate stores nearby. 
+
 ### Debugging Tomcat Webapp with Eclipse
 
 See also [Debugging Tomcat Webapp with Eclipse] (http://blogs.mulesoft.com/dev/tomcat-tcat-server/debugging-your-tomcat-webapp-with-eclipse/)
