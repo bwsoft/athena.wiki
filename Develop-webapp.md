@@ -63,6 +63,13 @@ Drawback of just using WebApplicationContext is that it will load context only f
 
 Context loaded by ContextLoaderListener will in fact be a parent context to that loaded specifically for DisplacherServlet . So basically you can load all your business service, data access or repository beans in application context and separate out your controller, view resolver beans to WebApplicationContext.
 
+Based upon the [Java Servlet Specification] (http://download.oracle.com/otndocs/jcp/servlet-3.0-fr-eval-oth-JSpec/), the supported url-pattern in web.xml are:
+
+1. A string beginning with a ‘/’ character and ending with a ‘/*’ suffix is used for path mapping.
+1. A string beginning with a ‘*.’ prefix is used as an extension mapping.
+1. A string containing only the ’/’ character indicates the "default" servlet of the application. In this case the servlet path is the request URI minus the context path and the path info is null.
+1. All other strings are used for exact matches only.
+
 #### Config WebApplicationContext by creating a xml in src/main/webapp/WEB-INF
 ```
 <beans xmlns="http://www.springframework.org/schema/beans"
