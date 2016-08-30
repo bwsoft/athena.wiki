@@ -1,5 +1,50 @@
 See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/storelocator). It uses XML based spring MVC and google map API to locate stores nearby. 
 
+### Set up a Project with SpringMVC Enabled
+
+#### Use eclipse to create a mvn project, select archetype to be web app.
+#### Modify the pom.xml to contain spring MVC dependencies.
+#### Modify the pom.xml to support servlet, jsp, and jstl.
+#### Add folder java under src/main/
+#### Configure DispatcherServlet in web.xml under src/main/webapp/WEB-INF
+
+One can load the context while defining the servlet itself (**WebApplicationContext**)
+```
+  <servlet>
+    <servlet-name>admin</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+      <param-value>
+                /WEB-INF/spring/*.xml
+            </param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>admin</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+```
+rather than (**ApplicationContext**)
+```
+<context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>/WEB-INF/applicationContext*.xml</param-value>
+</context-param>
+
+<listener>
+   <listener-class>
+        org.springframework.web.context.ContextLoaderListener
+   </listener-class>
+</listener> 
+```
+or can do both together.
+
+Drawback of just using WebApplicationContext is that it will load context only for this particular Spring entry point (DispatcherServlet) where as with above mentioned methods context will be loaded for multiple entry points (Eg. Webservice Servlet, REST servlet etc)
+
+Context loaded by ContextLoaderListener will in fact be a parent context to that loaded specifically for DisplacherServlet . So basically you can load all your business service, data access or repository beans in application context and separate out your controller, view resolver beans to WebApplicationContext.
+
 ### Debugging Tomcat Webapp with Eclipse
 
 See also [Debugging Tomcat Webapp with Eclipse] (http://blogs.mulesoft.com/dev/tomcat-tcat-server/debugging-your-tomcat-webapp-with-eclipse/)
