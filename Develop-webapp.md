@@ -5,6 +5,27 @@ See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/
 #### Use eclipse to create a mvn project, select archetype to be web app.
 #### Modify the pom.xml to contain spring MVC dependencies.
 #### Modify the pom.xml to support servlet, jsp, and jstl.
+```
+    <dependency>
+       <groupId>javax.servlet</groupId>
+       <artifactId>javax.servlet-api</artifactId>
+       <version>3.1.0</version>
+    </dependency>
+
+	<dependency>
+		<groupId>javax.servlet.jsp</groupId>
+		<artifactId>javax.servlet.jsp-api</artifactId>
+		<version>2.3.1</version>
+		<scope>provided</scope>
+	</dependency>
+
+	<!-- jstl for jsp page -->
+	<dependency>
+		<groupId>jstl</groupId>
+		<artifactId>jstl</artifactId>
+		<version>1.2</version>
+	</dependency>
+```
 #### Add folder java under src/main/
 #### Configure DispatcherServlet in src/main/webapp/WEB-INF/web.xml
 
