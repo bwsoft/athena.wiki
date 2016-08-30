@@ -2,9 +2,9 @@ See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/
 
 ### Set up a Project with SpringMVC Enabled
 
-#### Use eclipse to create a mvn project, select archetype to be web app.
-#### Modify the pom.xml to contain spring MVC dependencies.
-#### Modify the pom.xml to support servlet, jsp, and jstl.
+#### Step 1: Use eclipse to create a mvn project, select archetype to be web app.
+#### Step 2: Modify the pom.xml to contain spring MVC dependencies.
+#### Step 3: Modify the pom.xml to support servlet, jsp, and jstl.
 ```
     <dependency>
        <groupId>javax.servlet</groupId>
@@ -26,8 +26,8 @@ See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/
 		<version>1.2</version>
 	</dependency>
 ```
-#### Add folder java under src/main/
-#### Configure DispatcherServlet in src/main/webapp/WEB-INF/web.xml
+#### Step 4: Add folder java under src/main/
+#### Step 5: Configure DispatcherServlet in src/main/webapp/WEB-INF/web.xml
 
 Alter web-app and schemaLocation definition to reflect the web-app version one is using
 ```
@@ -93,7 +93,7 @@ Based upon the [Java Servlet Specification] (http://download.oracle.com/otndocs/
 
 _Caution:_ An index.jsp is accessible if existing in the webapp even if the serverlet is configured as a root servlet, i.e., "/". For security purpose, do not have the index.jsp.
 
-#### Config WebApplicationContext by creating a xml in src/main/webapp/WEB-INF
+#### Step 6: Config WebApplicationContext by creating a xml in src/main/webapp/WEB-INF
 ```
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:context="http://www.springframework.org/schema/context"
@@ -119,7 +119,7 @@ _Caution:_ An index.jsp is accessible if existing in the webapp even if the serv
 ```
 _Caution_: It matches all the sub packages by adding a ".*" to the end of the base-package. It does not scan the controller in the base package anymore. 
 
-#### Create one or multiple spring MVC controllers in the base-package specified in the servlet.xml
+#### Step 7: Create one or multiple spring MVC controllers in the base-package specified in the servlet.xml
 ```
 package package.path.to.find.controller;
 
@@ -135,7 +135,7 @@ public class SampleController {
 	}
 }
 ```
-#### Create each JSP view in the mapped folder
+#### Step 8: Create each JSP view in the mapped folder
 
 ### Debugging Tomcat Webapp with Eclipse
 
