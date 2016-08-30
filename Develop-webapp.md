@@ -119,6 +119,24 @@ _Caution:_ An index.jsp is accessible if existing in the webapp even if the serv
 ```
 _Caution_: It matches all the sub packages by adding a ".*" to the end of the base-package. It does not scan the controller in the base package anymore. 
 
+#### Create one or multiple spring MVC controllers in the base-package specified in the servlet.xml
+```
+package package.path.to.find.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class SampleController {
+
+	@RequestMapping(value={"/",""})
+	public String home() {
+		return "home";
+	}
+}
+```
+#### Create each JSP view in the mapped folder
+
 ### Debugging Tomcat Webapp with Eclipse
 
 See also [Debugging Tomcat Webapp with Eclipse] (http://blogs.mulesoft.com/dev/tomcat-tcat-server/debugging-your-tomcat-webapp-with-eclipse/)
