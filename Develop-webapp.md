@@ -70,6 +70,8 @@ Based upon the [Java Servlet Specification] (http://download.oracle.com/otndocs/
 1. A string containing only the ’/’ character indicates the "default" servlet of the application. In this case the servlet path is the request URI minus the context path and the path info is null.
 1. All other strings are used for exact matches only.
 
+_Caution:_ An index.jsp is accessible if existing in the webapp even if the serverlet is configured as a root servlet, i.e., "/". For security purpose, do not have the index.jsp.
+
 #### Config WebApplicationContext by creating a xml in src/main/webapp/WEB-INF
 ```
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -94,6 +96,7 @@ Based upon the [Java Servlet Specification] (http://download.oracle.com/otndocs/
 	</bean>
 </beans>
 ```
+_Caution_: It matches all the sub packages by adding a ".*" to the end of the base-package. It does not scan the controller in the base package anymore. 
 
 ### Debugging Tomcat Webapp with Eclipse
 
