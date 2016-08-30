@@ -6,23 +6,38 @@ See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/
 #### Modify the pom.xml to contain spring MVC dependencies.
 #### Modify the pom.xml to support servlet, jsp, and jstl.
 #### Add folder java under src/main/
-#### Configure DispatcherServlet in web.xml under src/main/webapp/WEB-INF
+#### Configure DispatcherServlet in src/main/webapp/WEB-INF/web.xml
 
+Alter web-app and schemaLocation definition to reflect the web-app version one is using
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   web-app version has to match the version defined in the maven pom. 
+ -->
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://java.sun.com/xml/ns/javaee"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                             http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" 
+version="3.0">
+</web-app>
+```
 One can load the context while defining the servlet itself (**WebApplicationContext**)
 ```
   <servlet>
-    <servlet-name>admin</servlet-name>
+    <servlet-name>demo</servlet-name>
     <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
     <init-param>
       <param-name>contextConfigLocation</param-name>
       <param-value>
-                /WEB-INF/spring/*.xml
+                /WEB-INF/spring/demo-servlet.xml
             </param-value>
     </init-param>
     <load-on-startup>1</load-on-startup>
   </servlet>
+
   <servlet-mapping>
-    <servlet-name>admin</servlet-name>
+    <servlet-name>demo</servlet-name>
     <url-pattern>/</url-pattern>
   </servlet-mapping>
 ```
@@ -30,6 +45,7 @@ rather than (**ApplicationContext**)
 ```
 <context-param>
     <param-name>contextConfigLocation</param-name>
+    <!-- a comma separated list or a wild card match -->
     <param-value>/WEB-INF/applicationContext*.xml</param-value>
 </context-param>
 
@@ -44,6 +60,31 @@ or can do both together.
 Drawback of just using WebApplicationContext is that it will load context only for this particular Spring entry point (DispatcherServlet) where as with above mentioned methods context will be loaded for multiple entry points (Eg. Webservice Servlet, REST servlet etc)
 
 Context loaded by ContextLoaderListener will in fact be a parent context to that loaded specifically for DisplacherServlet . So basically you can load all your business service, data access or repository beans in application context and separate out your controller, view resolver beans to WebApplicationContext.
+
+#### Config WebApplicationContext by creating a xml in src/main/webapp/WEB-INF
+```
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
+        http://www.springframework.org/schema/context 
+        http://www.springframework.org/schema/context/spring-context-4.3.xsd">
+
+	<context:component-scan base-package="package.path.to.find.controller" />
+
+	<!-- Create view mapping -->
+	<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="prefix">
+			<value>/WEB-INF/views/</value>
+		</property>
+		<property name="suffix">
+			<value>.jsp</value>
+		</property>
+	</bean>
+</beans>
+```
 
 ### Debugging Tomcat Webapp with Eclipse
 
