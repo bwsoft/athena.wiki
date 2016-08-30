@@ -22,6 +22,8 @@ Alter web-app and schemaLocation definition to reflect the web-app version one i
 version="3.0">
 </web-app>
 ```
+If encounter error, "cannot change version of project facet Dynamic Web Module to 3.0", delete eclipse project and re-import the project based upon the maven. Eclipse creates the web-app based upon 2.x module. Configurations in the .settings need to be wiped out in order for 3.0 module to work.
+
 One can load the context while defining the servlet itself (**WebApplicationContext**)
 ```
   <servlet>
