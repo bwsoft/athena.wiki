@@ -26,7 +26,11 @@ See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/
 		<version>1.2</version>
 	</dependency>
 ```
-#### Step 4: Add folder java under src/main/
+#### Step 4: Manually create folders to meet additional purpose
+* src/main/java - to contain java beans
+* src/main/webapp/resources/js - to contain javascript
+* src/main/webapp/resources/css - to contain stylesheet
+
 #### Step 5: Configure DispatcherServlet in src/main/webapp/WEB-INF/web.xml
 
 Alter web-app and schemaLocation definition to reflect the web-app version one is using
@@ -51,6 +55,7 @@ One can load the context while defining the servlet itself (**WebApplicationCont
     <servlet-name>demo</servlet-name>
     <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
     <init-param>
+      <!-- can only load configuration for WebApplicationContext" -->
       <param-name>contextConfigLocation</param-name>
       <param-value>
                 /WEB-INF/spring/demo-servlet.xml
@@ -59,6 +64,7 @@ One can load the context while defining the servlet itself (**WebApplicationCont
     <load-on-startup>1</load-on-startup>
   </servlet>
 
+  <!-- Config this servlet to be the default servlet -->
   <servlet-mapping>
     <servlet-name>demo</servlet-name>
     <url-pattern>/</url-pattern>
@@ -73,6 +79,7 @@ rather than (**ApplicationContext**)
 </context-param>
 
 <listener>
+   <!-- Load configurations from context-param into ApplicationContext -->
    <listener-class>
         org.springframework.web.context.ContextLoaderListener
    </listener-class>
@@ -96,13 +103,19 @@ _Caution:_ An index.jsp is accessible if existing in the webapp even if the serv
 #### Step 6: Config WebApplicationContext by creating a xml in src/main/webapp/WEB-INF
 ```
 <beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
 	xmlns:context="http://www.springframework.org/schema/context"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="
+        http://www.springframework.org/schema/mvc
+        http://www.springframework.org/schema/mvc/spring-mvc.xsd
         http://www.springframework.org/schema/beans     
         http://www.springframework.org/schema/beans/spring-beans-4.3.xsd
         http://www.springframework.org/schema/context 
         http://www.springframework.org/schema/context/spring-context-4.3.xsd">
+
+	<mvc:resources mapping="/resources/**" location="/resources/" />
+	<mvc:annotation-driven/>
 
 	<context:component-scan base-package="package.path.to.find.controller" />
 
