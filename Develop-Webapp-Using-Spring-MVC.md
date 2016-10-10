@@ -1,6 +1,16 @@
 See sample project [storelocator] (https://github.com/bwsoft/athena/tree/master/storelocator). It uses XML based spring MVC and google map API to locate stores nearby. 
 
-### Set up a Project with SpringMVC Enabled
+### Content
+
+[Set up a Project with SpringMVC Enabled] (#setup-maven)
+
+[Configure MySQL JDBC Resource in Tomcat](#setup-mysql)
+
+[Handling Exceptions] (#handling-exception)
+
+[Debugging Tomcat Webapp with Eclipse](#debug-tomcat)
+
+### Set up a Project with SpringMVC Enabled <a name="setup-maven"/>
 
 #### Step 1: Use eclipse to create a mvn project, select archetype to be web app.
 #### Step 2: Modify the pom.xml to contain spring MVC dependencies.
@@ -150,7 +160,7 @@ public class SampleController {
 ```
 #### Step 8: Create each JSP view in the mapped folder
 
-### Configure MySQL JDBC Resource in Tomcat
+### Configure MySQL JDBC Resource in Tomcat <a name="setup-mysql"/>
 
 This section is about how to set up the JDBC resource in the central server.xml of the tomcat. An application is able to refer to this resource. It hides the authentication detail from an application war.
 
@@ -220,7 +230,7 @@ Verify the global resource by http://localhost:8080/manager/text/resources[?type
 
 All connections and statements have to be closed to avoid resource leak.
 
-### Handling Exceptions 
+### Handling Exceptions <a name="handling-exception"/>
 
 #### Step 1: Define Error Handling JSP Pages
 
@@ -295,7 +305,7 @@ Map an exception to a JSP page. Unmapped exceptions are handled by the defaultEr
         }
 ```
  
-### Debugging Tomcat Webapp with Eclipse
+### Debugging Tomcat Webapp with Eclipse <a name="debug-tomcat"/>
 
 See also [Debugging Tomcat Webapp with Eclipse] (http://blogs.mulesoft.com/dev/tomcat-tcat-server/debugging-your-tomcat-webapp-with-eclipse/)
 
