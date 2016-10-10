@@ -154,7 +154,11 @@ public class SampleController {
 
 This section is about how to set up the JDBC resource in the central server.xml of the tomcat. An application is able to refer to this resource. It hides the authentication detail from an application war.
 
-#### Step 1: Add JDBC resource in the GlobalNamingResources section of the conf/server.xml
+#### Step 1: Download a MySql JDBC Driver From Maven Central
+
+Download the driver and save it to the "lib" directory of the tomcat.
+
+#### Step 2: Add JDBC resource in the GlobalNamingResources section of the conf/server.xml
 ```
     <Resource name="jdbc/resource-name"
           auth="Container"
@@ -173,7 +177,7 @@ This section is about how to set up the JDBC resource in the central server.xml 
           driverClassName="com.mysql.jdbc.Driver"
           url="jdbc:mysql://localhost:3306/db-name"/>
 ```
-#### Step 2: Create a context.xml at src/main/webapp/META-INF
+#### Step 3: Create a context.xml at src/main/webapp/META-INF
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -191,7 +195,7 @@ This section is about how to set up the JDBC resource in the central server.xml 
 	<ResourceLink name="jdbc/local-name" global="jdbc/resource-name" type="javax.sql.DataSource"/>
 </Context>
 ```
-#### Step 3: Define resource-ref in web.xml
+#### Step 4: Define resource-ref in web.xml
 ```
 	<resource-ref>
 		<description>DB Connection</description>
@@ -200,7 +204,7 @@ This section is about how to set up the JDBC resource in the central server.xml 
 		<res-auth>Container</res-auth>
 	</resource-ref>
 ```
-#### Step 4: Use InitialContext to look up the data source in a bean defined in the servlet xml
+#### Step 5: Use InitialContext to look up the data source in a bean defined in the servlet xml
 ```
 		Context ctx = new InitialContext();
 		Context envCtx = (Context) ctx.lookup("java:comp/env");
@@ -212,7 +216,10 @@ This section is about how to set up the JDBC resource in the central server.xml 
 ```
 ### Handling Exceptions 
 
-#### Step 1: Define an Error Handling JSP Page in the View,ExceptionPage.jsp
+#### Step 1: Define Error Handling JSP Pages
+
+Create an ExceptionPage.jsp in the view to handle a particular type of exception.
+
 ```
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
@@ -229,6 +236,7 @@ This section is about how to set up the JDBC resource in the central server.xml 
     </body>
 </html>
 ```
+Create an error.jsp to handle unmapped exceptions. 
 
 #### Step 2: Define a Customized Runtime Exception, mypackage.MyException
 
@@ -254,6 +262,8 @@ public class MyException extends RuntimeException{
 
 #### Step 3: Define ExceptionResolver in the Servlet.xml
 
+Map an exception to a JSP page. Unmapped exceptions are handled by the defaultErrorView, error.jsp.
+
 ```
 	<bean
 		class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
@@ -268,7 +278,7 @@ public class MyException extends RuntimeException{
 	</bean>
 ```
 
-#### Step 4: Define ExceptionHandler token to handle a particular type of exception
+#### Step 4: Define ExceptionHandler token to capture a particular type of exception
 ```
 	@RequestMapping(value={"/","","/home"})
 	@ExceptionHandler(MyException.class)
