@@ -210,7 +210,75 @@ This section is about how to set up the JDBC resource in the central server.xml 
 		{
                 }
 ```
+### Handling Exceptions 
 
+#### Step 1: Define an Error Handling JSP Page in the View,ExceptionPage.jsp
+```
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+   "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Exception</title>
+    </head>
+    <body>
+        <h1>Exception</h1>
+        <p>Exception message: ${exception.exceptionMsg}</p>
+    </body>
+</html>
+```
+
+#### Step 2: Define a Customized Runtime Exception, mypackage.MyException
+
+```
+public class MyException extends RuntimeException{
+
+	private static final long serialVersionUID = -6055571114974566534L;
+	private String exceptionMsg;
+
+	public MyException(String exceptionMsg) {
+		this.exceptionMsg = exceptionMsg;
+	}
+
+	public String getExceptionMsg(){
+		return this.exceptionMsg;
+	}
+
+	public void setExceptionMsg(String exceptionMsg) {
+		this.exceptionMsg = exceptionMsg;
+	}
+}
+```
+
+#### Step 3: Define ExceptionResolver in the Servlet.xml
+
+```
+	<bean
+		class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
+		<property name="exceptionMappings">
+			<props>
+				<prop key="mypackage.MyException">
+					ExceptionPage
+				</prop>
+			</props>
+		</property>
+		<property name="defaultErrorView" value="error" />
+	</bean>
+```
+
+#### Step 4: Define ExceptionHandler token to handle a particular type of exception
+```
+	@RequestMapping(value={"/","","/home"})
+	@ExceptionHandler(MyException.class)
+	public String aService(ModelMap model) {
+           ...
+           throw new RentalServiceException("exception message");
+           ...
+        }
+```
+ 
 ### Debugging Tomcat Webapp with Eclipse
 
 See also [Debugging Tomcat Webapp with Eclipse] (http://blogs.mulesoft.com/dev/tomcat-tcat-server/debugging-your-tomcat-webapp-with-eclipse/)
