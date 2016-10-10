@@ -67,5 +67,50 @@ public class Main {
     Method: 
         T apply(T t, T t)
 
+**interface java.util.stream.Collector<T,A,R>**
 
+A mutable reduction operation that accumulates input elements into a mutable result container, optionally transforming the accumulated result into a final representation after all input elements have been processed. A Collector is specified by four functions that work together to accumulate entries into a mutable result container, and optionally perform a final transform on the result. They are:
 
+    creation of a new result container (supplier())
+    incorporating a new data element into a result container (accumulator())
+    combining two result containers into one (combiner())
+    performing an optional final transform on the container (finisher())
+
+The associativity constraint says that splitting the computation must produce an equivalent result. That is, for any input elements t1 and t2, the results r1 and r2 in the computation below must be equivalent:
+
+     A a1 = supplier.get();
+     accumulator.accept(a1, t1);
+     accumulator.accept(a1, t2);
+     R r1 = finisher.apply(a1);  // result without splitting
+
+     A a2 = supplier.get();
+     accumulator.accept(a2, t1);
+     A a3 = supplier.get();
+     accumulator.accept(a3, t2);
+     R r2 = finisher.apply(combiner.apply(a2, a3));  // result with splitting
+  
+Type Parameters:
+
+    T - the type of input elements to the reduction operation
+    A - the mutable accumulation type of the reduction operation (often hidden as an implementation detail)
+    R - the result type of the reduction operation 
+
+**java.util.stream.Collectors**
+
+    Methods:
+        static <T> Collector<T,?,List<T>> toList()
+        static <T,K,U> Collector<T,?,Map<K,U>> toMap(Function<? super T,? extends K> keyMapper, Function<? super T,? extends U> valueMapper)
+        static <T,K,U> Collector<T,?,ConcurrentMap<K,U>> toConcurrentMap(Function<? super T,? extends K> keyMapper, Function<? super T,? extends U> valueMapper)
+        static <T,K> Collector<T,?,Map<K,List<T>>> groupingBy(Function<? super T,? extends K> classifier)
+
+**java.util.stream.Stream<T>**
+
+    Description:
+
+        It aggregates elements via map, sort, reduce, match, find, filter and pipelines (return a new stream after the aggregation) the outcomes. It supports the internal iteration via forEach.
+
+    Methods:
+
+        <R> Stream<R> map(Function<? super T, ? extends R> mapper) // apply a mapper to convert the stream to a stream of R.
+        Stream<T> filter(Predicate<? super T> predicate) // Returns a stream consisting of the elements of this stream that match the given predicate.
+        <R> R collect(Supplier<R> supplier, BiConsumer<R,? super T> accumulator, BiConsumer<R,R> combiner) // finisher
