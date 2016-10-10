@@ -40,14 +40,14 @@ public class Main {
 }
 ```
 
-**interface java.util.function.Supplier<T> **
+**interface java.util.function.Supplier<T>**
 
     Description: 
         Return an object of type T.
     Method: 
         T get();
 
-** interface java.util.function.BiConsumer<T,U> **
+**interface java.util.function.BiConsumer<T,U>**
 
     Description: 
         Take an action on two arguments of type T and U.
@@ -60,7 +60,7 @@ public class Main {
     List<String> stringList = stringStream.collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
 ```
 
-** interface java.util.function.BinaryOperator<T> **
+**interface java.util.function.BinaryOperator<T>**
 
     Description: 
         It is BiFunction(T,T,T) in nature. It is an operation on two arguments of the same type to produce a result of the same type.
