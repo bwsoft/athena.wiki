@@ -150,6 +150,67 @@ public class SampleController {
 ```
 #### Step 8: Create each JSP view in the mapped folder
 
+### Configure MySQL JDBC Resource in Tomcat
+
+This section is about how to set up the JDBC resource in the central server.xml of the tomcat. An application is able to refer to this resource. It hides the authentication detail from an application war.
+
+#### Step 1: Add JDBC resource in the GlobalNamingResources section of the conf/server.xml
+```
+    <Resource name="jdbc/resource-name"
+          auth="Container"
+          type="javax.sql.DataSource"
+          factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+          maxActive="5"
+          minIdle="5"
+          maxWait="5"
+          initialSize="5"
+          removeAbandonedTimeout="60"
+          removeAbandoned="true"
+          logAbandoned="true"
+          jmxEnabled="true"
+          username="xxx"
+          password="xxx"
+          driverClassName="com.mysql.jdbc.Driver"
+          url="jdbc:mysql://localhost:3306/db-name"/>
+```
+#### Step 2: Create a context.xml at src/main/webapp/META-INF
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/storelocator">
+	<!--  
+	A global context is used in server.xml to protect the sensitive information to be 
+	contained in the package. 
+	
+	When using with Tomcat version 7 or earlier, the context.xml will not be updated automatically
+	even if it is changed in the META-INF in the package. It needs to be manually deleted from 
+	the deployed directory.
+	-->
+
+	<!-- Not needed if this resource is defined in the context.xml -->
+	<ResourceLink name="jdbc/local-name" global="jdbc/resource-name" type="javax.sql.DataSource"/>
+</Context>
+```
+#### Step 3: Define resource-ref in web.xml
+```
+	<resource-ref>
+		<description>DB Connection</description>
+		<res-ref-name>jdbc/local-name</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+	</resource-ref>
+```
+#### Step 4: Use InitialContext to look up the data source in a bean defined in the servlet xml
+```
+		Context ctx = new InitialContext();
+		Context envCtx = (Context) ctx.lookup("java:comp/env");
+		
+		DataSource ds = (DataSource) envCtx.lookup("jdbc/local-name");		
+		try ( Connection conn = ds.getConnection() )
+		{
+                }
+```
+
 ### Debugging Tomcat Webapp with Eclipse
 
 See also [Debugging Tomcat Webapp with Eclipse] (http://blogs.mulesoft.com/dev/tomcat-tcat-server/debugging-your-tomcat-webapp-with-eclipse/)
