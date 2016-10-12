@@ -27,6 +27,21 @@ This class provides thread-local variables. These variables differ from their no
 
 Override initialValue() to define its initial copy. And use get() to access and/or modify the object's member field.
 
+```
+public class Demo {
+   private final static ThreadLocal<SimpleDateFormat> formatter = new ThreadLocal<> {
+       // override
+       protected SimpleDateFormat initialValue() {
+          return new SimpleDateFormat("yyyyMMdd");
+       }
+   }
+
+   public String formatDate(Date day) {
+      formatter.get().format(day);
+   }
+}
+```
+
 ### java.util.concurrent.BlockingQueue and BlockingDeque
 
 BlockingQueue implementation includes ArrayBlockingQueue, LinkedBlockingQueue, PriorityBlockingQueue (every entry has to implement a comparable interface), SynchronousQueue (each add/put must wait for a removal).
