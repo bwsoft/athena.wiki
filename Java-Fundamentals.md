@@ -3,7 +3,7 @@
 * [Literals and Bitwise Operators](#literals_and_bitwise_operators)
 * [Java Character and String Encoding] (#character_and_string_encoding)
 * [Java Generic] (#generic)
-* [Object.equals and ==] (#comparison)
+* [Object.equals, ==, and java.lang.Comparable] (#comparison)
 
 ### Literals and Bitwise Operators <a name="literals_and_bitwise_operators"/>
 Character and string:
