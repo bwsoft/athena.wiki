@@ -1,8 +1,15 @@
+### Content
+
+* [Java _volatile_ Keyword and Atomic Variable] (#volatile)
+* [java.lang.ThreadLocal<T>] (#thread_local)
+* [java.util.concurrent.BlockingQueue and BlockingDeque] (#blocking_queue)
+* [Concurrent Maps and Queues] (#concurrent_queue)
+
 See also:
 * [Java concurrency utilities](http://tutorials.jenkov.com/java-util-concurrent/index.html)
 * [Java concurrency and multithreading] (http://tutorials.jenkov.com/java-concurrency/index.html)
 
-### Java _volatile_ keyword and atomic variable
+### Java _volatile_ Keyword and Atomic Variable <a name="volatile"/>
 
 ![Computer Memory Architecture](https://github.com/bwsoft/athena/blob/master/Documents/computer-memory-architecture.jpg)
 
@@ -21,7 +28,7 @@ When volatile is used for a reference, volatile only provides guarantees about t
 
 The java.util.concurrent.atomic package defines classes that support atomic operations on single variables. All classes have get and set methods that work like reads and writes on volatile variables. That is, a set has a happens-before relationship with any subsequent get on the same variable. The atomic compareAndSet method also has these memory consistency features.
 
-### java.lang.ThreadLocal<T>
+### java.lang.ThreadLocal<T> <a name="thread_local"/>
 
 This class provides thread-local variables. These variables differ from their normal counterparts in that each thread that accesses one (via its get or set method) has its own, independently initialized copy of the variable. ThreadLocal instances are typically private **static fields** in classes that wish to associate state with a thread.
 
@@ -42,17 +49,17 @@ public class Demo {
 }
 ```
 
-### java.util.concurrent.BlockingQueue and BlockingDeque
+### java.util.concurrent.BlockingQueue and BlockingDeque <a name="blocking_queue"/>
 
 BlockingQueue implementation includes ArrayBlockingQueue, LinkedBlockingQueue, PriorityBlockingQueue (every entry has to implement a comparable interface), SynchronousQueue (each add/put must wait for a removal).
 
-To insert an element, use add(E) - add element or throw an exception upon failure, offer(E) - add element or returning false if fail, put(E) - add element or wait after the capacity becomes available.
+To insert an element at the tail of the queue, use add(E) - add element or throw an exception upon failure, offer(E) or offer(E, long timeout, TimeUnit unit) - add element or returning false if fail, put(E) - add element or wait after the capacity becomes available.
 
-To remove the element, use remove() - retrieves/removes the head of the queue or throws exception if the queue is empty, poll(long waittime) - retrieves/remove the head of the queue or wait till time, take() - retrieves/removes the head of the queue or wait until available, peek() - retrieves but not removes the head of the queue, returns null if queue is empty, element() - same as peek but throws exception if queue is empty.
+To remove the element, use remove() - retrieves/removes the head of the queue or throws exception if the queue is empty, poll(long waittime) - retrieves/remove the head of the queue, wait till time if necessary, or returns null if this queue is empty upon time expiration. take() - retrieves/removes the head of the queue or wait until available, peek() - retrieves but not removes the head of the queue, returns null if queue is empty, element() - same as peek but throws exception if queue is empty.
 
 BlockingDequeue is double ended queue that can be inserted or retrieved from both ends. All methods are appended with First or Last. Its known implementation is LinkedBlockingDeque.
 
-### Concurrent maps and queues
+### Concurrent Maps and Queues <a name="concurrent_queue"/>
 
 They provide the thread safe without using lock. It includes
 
