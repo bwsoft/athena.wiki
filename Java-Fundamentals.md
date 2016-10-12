@@ -191,7 +191,7 @@ These guidelines do not apply to a method's return type. Using a wildcard as a r
 
 See [Demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/GenericDemo.java)
 
-## Object.equals and == <a name="comparison"/>
+## Object.equals, ==, and java.lang.Comparable <a name="comparison"/>
 
 * equals will only compare what it is written to compare, no more, no less.
 * if a class does not override the equals method, then it defaults to the equals(Object o) method of the closest parent class that has overridden this method.
@@ -222,3 +222,7 @@ public boolean equals(Object obj) {
        return true;
 }
 ```
+
+Interface, java.lang.Comparable<T>, imposes a total ordering on the objects of each class that implements it. Lists (and arrays) of objects that implement this interface can be sorted automatically by Collections.sort.
+
+int compareTo(T o) must also ensure that the relation is transitive: (x.compareTo(y)>0 && y.compareTo(z)>0) implies x.compareTo(z)>0. It is strongly recommended, but not strictly required that (x.compareTo(y)==0) == (x.equals(y)).  
