@@ -1,4 +1,11 @@
-### Literals and Bitwise operators
+### Content
+
+* [Literals and Bitwise Operators](#literals_and_bitwise_operators)
+* [Java Character and String Encoding] (#character_and_string_encoding)
+* [Java Generic] (#generic)
+* [Object.equals and ==] (#comparison)
+
+### Literals and Bitwise Operators <a name="literals_and_bitwise_operators"/>
 Character and string:
 
 A character can have value between \u0000 t0 \uFFFF. However the range between \uD800 to \uDFFF is reserved for surrogate pair. Between \uD800 t0 \uDBFF is the range for high surrogate. Between \uDC00 to \uDFFF is for low surrogate.
@@ -31,7 +38,7 @@ See also:
 * [Java basic operators](http://www.tutorialspoint.com/java/java_basic_operators.htm)
 * [Primitive data type and literals] (https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
 
-### Java character and string encoding
+### Java Character and String Encoding <a name="character_and_string_encoding"/>
 
 The char data type is a single 16-bit Unicode character. It has a minimum value of '\u0000' (or 0) and a maximum value of '\uffff' (or 65,535 inclusive). When chars are "serialized" using UTF-8, they may produce one, two or three bytes in the resulting byte array.
 
@@ -45,7 +52,7 @@ See also
 * [UTF-8 - Wikipedia](https://en.wikipedia.org/wiki/UTF-8)
 * [UTF-16 - Wikipedia] (https://en.wikipedia.org/wiki/UTF-16)
 
-### Java generic
+### Java Generic <a name="generic"/>
 
 **Bounded type parameters and multiple bounds**
 
@@ -183,3 +190,35 @@ Wildcard Guidelines:
 These guidelines do not apply to a method's return type. Using a wildcard as a return type should be avoided because it forces programmers using the code to deal with wildcards.
 
 See [Demo] (https://github.com/bwsoft/athena/blob/master/athena/src/main/java/com/bwsoft/athena/misc/GenericDemo.java)
+
+## Object.equals and == <a name="comparison"/>
+
+* equals will only compare what it is written to compare, no more, no less.
+* if a class does not override the equals method, then it defaults to the equals(Object o) method of the closest parent class that has overridden this method.
+* If no parent classes have provided an override, then it defaults to the method from the ultimate parent class, Object, and so you're left with the Object#equals(Object o) method. Per the Object API this is the same as ==; that is, it returns true if and only if both variables refer to the same object, if their references are one and the same. Thus you will be testing for object equality and not functional equality.
+* Always remember to override hashCode if you override equals so as not to "break the contract". As per the API, the result returned from the hashCode() method for two objects must be the same if their equals methods shows that they are equivalent. The converse is not necessarily true.
+* == returns true if the object reference on either side of the operator refers to the same object.
+```
+@Override
+public boolean equals(Object obj) {
+       final Product other = (Product) obj;
+       if (id != other.id)
+           return false;
+       return true;
+}
+
+// can be generated from eclipse IDE directly
+@Override
+public boolean equals(Object obj) {
+       if (this == obj)
+           return true;
+       if (obj == null)
+           return false;
+       if (getClass() != obj.getClass())
+           return false;
+       final Product other = (Product) obj;
+       if (id != other.id)
+           return false;
+       return true;
+}
+```
