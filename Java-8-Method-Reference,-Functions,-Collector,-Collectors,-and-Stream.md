@@ -1,4 +1,10 @@
-**Method Reference**
+## Content
+
+* [Method Reference](#method_ref)
+* [Functions] (#functions)
+* [Stream] (#stream)
+
+## Method Reference <a name="method_ref"/>
 
 See also [https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html] (https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html).
 
@@ -10,6 +16,8 @@ Reference to a static method | ContainingClass::staticMethodName
 Reference to an instance method of a particular object | containingObject::instanceMethodName
 Reference to an instance method of an arbitrary object of a particular type | ContainingType::methodName
 Reference to a constructor | ClassName::new
+
+## Functions <a name="functions"/>
 
 **interface java.util.function.Function<T,R>**
 
@@ -92,6 +100,8 @@ _Description:_ It is BiFunction(T,T,T) in nature. It is an operation on two argu
 Method: 
         
 * T apply(T t, T t)
+
+## Stream <a name="stream"/>
 
 **interface java.util.stream.Collector<T,A,R>**
 
