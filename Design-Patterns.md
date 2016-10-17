@@ -24,3 +24,18 @@ _These design patterns concern class and object composition. Concept of inherita
 ## Behavioral Patterns
 
 _These design patterns are specifically concerned with communication between objects._
+
+* **Chain of Responsibility**: Set up a chain of event handlers. An event handler contains reference to the next handler. If one object cannot handle the request, it passes the same request to the next one.
+* **Command**: A request is wrapped under an object as a command that is passed to an invoker. The invoker looks for the appropriate object/method which can handle this command.
+* **Interpreter**: It uses an expression which tells to interpret a particular context. Used in SQL parsing or symbole processing engine.
+* **Iterator**: Access elements of a collection in a sequential manner. 
+* **Mediator**: It is to reduce the communication complexity by centralizing communications between different classes in the mediator. 
+* **Memento**: It is to restore the state of an object to a previous state. It uses three actor classes. A memento to represent a state, an originator to create and store states, a caretaker to restore a state from a memento.
+* **Observer**: It is one-to-many relationship. Upon the change of one object, its dependent objects need to be notified. 
+* **State**: It is a pattern about a class behavior change based upon its state. It contains various states and a context object whose behavior varies as its state object changes. 
+* **Strategy**: A class behavior or its algorithm can be changed at run time. It contains objects of various strategies. A context object whose behavior changes as per its strategy object. (State is represented by a state object, Strategy is represented by an object containing computational logic).
+* **Template**: An abstract class exposes defined ways/templates to execute its methods. Its subclass can override the method implementation but the invocation is to be in the same way as defined by the abstract class. 
+* **Visitor**: A visitor class which changes the executing algorithm per an element class (the object to be visited). The element object has to accept the visitor object (accept(visitor)) so that the visitor object handles the operation based on the type of the element object (visitor.execute(type1), visitor.execute(type 2) ...).
+
+
+
