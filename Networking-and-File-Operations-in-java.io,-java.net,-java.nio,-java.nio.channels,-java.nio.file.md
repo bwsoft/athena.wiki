@@ -7,6 +7,12 @@
 * **Selector**: Selector is opened. A selectable channel can register in the Selector with an interest-set. A SelectionKey is returned upon registration. When an IO event is ready, the select call will be returned and the selectedKeys() returns a set of SelectionKey that are interested in the event. SelectionKey's readyOps() contains the interest-set of the event.  
 * **SelectionKey**: It contains the interest-set, the channel, and the attachment if any. A close on the channel will deregister the SelectionKey in the Selector. It is good to cancel the SelectionKey also by invoking the cancel() of the SelectionKey. The interest set can be one of OP_ACCEPT, OP_CONNECT, OP_WRITE, OP_READ.
 
-InetAddress
-InetSocketAddress
-NetworkInterface
+The network address class:
+
+* InetAddress
+* InetSocketAddress
+* NetworkInterface
+
+File
+
+FileSystems creates FileSystem that can generates a Path to be used by Files. Files contains all file system related operations such as copy, move, delete, createDir etc. It contains the operation to test if file exists, if it is a directory ... It can use NewBufferReader() or NewBufferWriter() to open a BufferReader or a BufferWriter of a file. It can use lines() to return a Stream<String> of all lines in a file. It can use list() to return a Stream<Path> to list all file elements in a dir.
